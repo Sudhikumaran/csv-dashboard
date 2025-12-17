@@ -1,0 +1,7 @@
+date,person,miles
+2024-01-01,Alice,3.5
+2024-01-02,Bob,invalid_number
+2024-01-03,,4.0
+invalid-date,Charlie,5.0
+2024-01-04,David,150
+2024-01-05,Emma,3.2
