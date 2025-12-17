@@ -6,9 +6,6 @@ import {
   ChartDataPoint,
 } from './types';
 
-/**
- * Calculate metrics for a specific person
- */
 export function calculatePersonMetrics(data: RunEntry[], person: string): PersonMetrics {
   const personRuns = data.filter((entry) => entry.person === person);
   
@@ -38,19 +35,14 @@ export function calculatePersonMetrics(data: RunEntry[], person: string): Person
   };
 }
 
-/**
- * Calculate metrics for all persons
- */
 export function calculateAllPersonMetrics(data: RunEntry[]): PersonMetrics[] {
   const persons = [...new Set(data.map((entry) => entry.person))];
   return persons
     .map((person) => calculatePersonMetrics(data, person))
-    .sort((a, b) => b.totalMiles - a.totalMiles);
+    .sort((a, b) => b.totalMiles - a.totalMiles); // sort by most miles
 }
 
-/**
- * Calculate overall metrics for all data
- */
+// overall stats across all runners
 export function calculateOverallMetrics(data: RunEntry[]): OverallMetrics {
   if (data.length === 0) {
     return {
@@ -83,9 +75,6 @@ export function calculateOverallMetrics(data: RunEntry[]): OverallMetrics {
   };
 }
 
-/**
- * Get daily totals for all runners combined
- */
 export function getDailyTotals(data: RunEntry[]): DailyTotal[] {
   const dailyMap = new Map<string, number>();
   
@@ -99,9 +88,7 @@ export function getDailyTotals(data: RunEntry[]): DailyTotal[] {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/**
- * Get chart data with miles per person per date
- */
+// for the multi-line chart
 export function getChartDataByPerson(data: RunEntry[]): ChartDataPoint[] {
   const persons = [...new Set(data.map((entry) => entry.person))];
   const dates = [...new Set(data.map((entry) => entry.date))].sort();
@@ -118,9 +105,6 @@ export function getChartDataByPerson(data: RunEntry[]): ChartDataPoint[] {
   });
 }
 
-/**
- * Get cumulative miles over time for each person
- */
 export function getCumulativeData(data: RunEntry[]): ChartDataPoint[] {
   const persons = [...new Set(data.map((entry) => entry.person))];
   const dates = [...new Set(data.map((entry) => entry.date))].sort();
@@ -143,9 +127,6 @@ export function getCumulativeData(data: RunEntry[]): ChartDataPoint[] {
   });
 }
 
-/**
- * Format date for display
- */
 export function formatDate(dateStr: string): string {
   const date = new Date(dateStr);
   return date.toLocaleDateString('en-US', {
@@ -155,9 +136,7 @@ export function formatDate(dateStr: string): string {
   });
 }
 
-/**
- * Format date short (for charts)
- */
+// shorter version for chart axis
 export function formatDateShort(dateStr: string): string {
   const date = new Date(dateStr);
   return date.toLocaleDateString('en-US', {
@@ -166,16 +145,11 @@ export function formatDateShort(dateStr: string): string {
   });
 }
 
-/**
- * Get unique persons from data
- */
 export function getUniquePersons(data: RunEntry[]): string[] {
   return [...new Set(data.map((entry) => entry.person))].sort();
 }
 
-/**
- * Generate distinct colors for chart lines
- */
+// colors for chart lines - cycles if we have more than 10 people
 export function getChartColors(count: number): string[] {
   const baseColors = [
     '#3b82f6', // blue

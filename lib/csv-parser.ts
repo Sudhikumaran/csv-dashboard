@@ -1,7 +1,6 @@
 import Papa from 'papaparse';
 import { RunEntry, ParseResult } from './types';
 
-// Required headers (case-insensitive)
 const REQUIRED_HEADERS = ['date', 'person', 'miles'];
 
 // Normalize header name by lowercasing and trimming
@@ -89,7 +88,7 @@ function normalizeDate(dateStr: string): string {
   return trimmed;
 }
 
-// Validate miles value
+// TODO: maybe make this configurable? 100 might be too low for ultramarathons
 function isValidMiles(value: unknown): boolean {
   if (value === null || value === undefined || value === '') return false;
   
@@ -97,7 +96,6 @@ function isValidMiles(value: unknown): boolean {
   
   if (typeof numValue !== 'number' || isNaN(numValue)) return false;
   
-  // Miles should be positive and reasonable (let's say max 100 miles per run)
   return numValue > 0 && numValue <= 100;
 }
 

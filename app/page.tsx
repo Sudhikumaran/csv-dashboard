@@ -24,7 +24,6 @@ export default function Home() {
   const [parseResult, setParseResult] = useState<ParseResult | null>(null);
   const [selectedPerson, setSelectedPerson] = useState<string | null>(null);
 
-  // Compute metrics when data changes
   const { data, persons, overallMetrics, personMetrics } = useMemo(() => {
     if (!parseResult?.data || parseResult.data.length === 0) {
       return {
@@ -43,7 +42,6 @@ export default function Home() {
     return { data, persons, overallMetrics, personMetrics };
   }, [parseResult]);
 
-  // Get current person's metrics
   const currentPersonMetrics = useMemo(() => {
     if (!selectedPerson || personMetrics.length === 0) return null;
     return personMetrics.find((pm) => pm.person === selectedPerson) || null;

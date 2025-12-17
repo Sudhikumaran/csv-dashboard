@@ -19,13 +19,12 @@ export function FileUpload({ onDataLoaded }: FileUploadProps) {
   const [isLoading, setIsLoading] = useState(false);
 
   const processFile = useCallback(async (file: File) => {
-    // Validate file type
     if (!file.name.endsWith('.csv')) {
       setParseError('Please upload a CSV file');
       return;
     }
 
-    // Validate file size (max 5MB)
+    // TODO: should probably also check mime type not just extension
     if (file.size > 5 * 1024 * 1024) {
       setParseError('File size must be less than 5MB');
       return;
